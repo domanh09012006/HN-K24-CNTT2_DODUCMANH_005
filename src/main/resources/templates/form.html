@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Document</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    </head>
+    <body>
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h4 class="mb-0" th:text="${project.id == null ? 'Thêm mới dự án' : 'Cập nhật dự án'}"></h4>
+                        </div>
+                        <div class="card-body">
+                            <form th:action="${project.id == null ? '/projects/create' : '/projects/edit/' + project.id}"
+                                  th:object="${project}" method="post">
+
+                                <div class="form-group">
+                                    <label>Tên dự án</label>
+                                    <input type="text" class="form-control"
+                                           th:classappend="${#fields.hasErrors('projectName')} ? 'is-invalid'"
+                                           th:field="*{projectName}"/>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('projectName')}"
+                                         th:errors="*{projectName}"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Khách hàng</label>
+                                    <input type="text" class="form-control"
+                                           th:classappend="${#fields.hasErrors('client')} ? 'is-invalid'"
+                                           th:field="*{client}"/>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('client')}"
+                                         th:errors="*{client}"></div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label>Ngày bắt đầu</label>
+                                        <input type="date" class="form-control"
+                                               th:classappend="${#fields.hasErrors('startDate')} ? 'is-invalid'"
+                                               th:field="*{startDate}"/>
+                                        <div class="invalid-feedback" th:if="${#fields.hasErrors('startDate')}"
+                                             th:errors="*{startDate}"></div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label>Ngày kết thú</label>
+                                        <input type="date" class="form-control"
+                                               th:classappend="${#fields.hasErrors('endDate')} ? 'is-invalid'"
+                                               th:field="*{endDate}"/>
+                                        <div class="invalid-feedback" th:if="${#fields.hasErrors('endDate')}"
+                                             th:errors="*{endDate}"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Ngân sách (VNĐ)</label>
+                                    <input type="number" step="1" class="form-control"
+                                           th:classappend="${#fields.hasErrors('budget')} ? 'is-invalid'"
+                                           th:field="*{budget}"/>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('budget')}"
+                                         th:errors="*{budget}"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Trạng thái</label>
+                                    <select class="form-control"
+                                            th:classappend="${#fields.hasErrors('status')} ? 'is-invalid'"
+                                            th:field="*{status}">
+                                        <option value="">Chọn trạng thái</option>
+                                        <option value="Mới">Mới</option>
+                                        <option value="Đang thực hiện">Đang thực hiện</option>
+                                        <option value="Hoàn thành">Hoàn thành</option>
+                                    </select>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('status')}"
+                                         th:errors="*{status}"></div>
+                                </div>
+
+                                <div class="mt-4">
+                                    <button type="submit" class="btn btn-success mr-2">Thêm</button>
+                                    <a th:href="@{/projects}" class="btn btn-secondary">Hủy</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    </body>
+</html>
